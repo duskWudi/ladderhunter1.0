@@ -5,8 +5,13 @@
 > 一个面向美股的日内"梯形/单边连续"形态扫描 + 回测框架。
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Code style](https://img.shields.io/badge/style-typed%20%7C%20dataclasses-informational.svg)](#)
 [![Status](https://img.shields.io/badge/status-research-orange.svg)](#disclaimer)
+
+![LadderHunter live console demo](docs/demo.png)
+
+> Output is **bilingual (English / 中文)** — see the live console above.
 
 LadderHunter detects clean, near-monotonic intraday price runs ("ladders") — the kind of
 over-extended moves that often **mean-revert** — and turns them into ranked, actionable signals.
@@ -78,10 +83,11 @@ tests/                               # unit tests
 
 ## Quickstart
 
-Requires **Python 3.10+**. Data feeds use the standard library; Yahoo backtests need `requests`.
+Requires **Python 3.10+**. The core scanner uses only the standard library; the data feeds
+need `requests` (and `tzdata` on Windows).
 
 ```bash
-pip install requests
+pip install -r requirements.txt
 ```
 
 ### 1. Live console scanner (Polygon)
@@ -160,6 +166,12 @@ py -m unittest discover -s tests -v
 
 Covers the cost model, the over-extension/z-score filter, the regime gate, ATR exits &
 R-multiples, the no-overnight-window invariant, and the sweep / walk-forward machinery.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 

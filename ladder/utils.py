@@ -44,10 +44,10 @@ def format_hhmm(value: dt.datetime) -> str:
 
 def bias_side(score: float, bull: float, bear: float) -> Tuple[str, str]:
     if score >= bull:
-        return "bullish", "看多"
+        return "bullish", "Bull/看多"
     if score <= bear:
-        return "bearish", "看空"
-    return "neutral", "中性"
+        return "bearish", "Bear/看空"
+    return "neutral", "Neutral/中性"
 
 
 def parse_hhmm(value: str, fallback: dt.time) -> dt.time:

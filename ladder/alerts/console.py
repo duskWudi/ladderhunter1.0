@@ -18,7 +18,7 @@ class ConsoleNotifier:
         bias = context.nasdaq_bias
         header = (
             f"[{dt.datetime.now(tz=NY_ZONE):%H:%M:%S}] {len(signals)} new signal(s)  "
-            f"| 大盘 {bias.label_cn} {bias.score}/100 | {context.regime}"
+            f"| market/大盘 {bias.label_cn} {bias.score}/100 | {context.regime}"
         )
         lines = [header] + [f"  {signal.console_line()}" for signal in signals]
         print("\n".join(lines), flush=True)

@@ -32,7 +32,7 @@ class Snapshot:
 @dataclass(slots=True)
 class DayBias:
     side: str = "neutral"
-    label: str = "中性"
+    label: str = "Neutral/中性"
     score: Optional[int] = None
     reason: str = "loading"
 
@@ -40,7 +40,7 @@ class DayBias:
 @dataclass(slots=True)
 class MarketBias:
     side: str = "neutral"
-    label_cn: str = "中性"
+    label_cn: str = "Neutral/中性"
     score: int = 50
     drivers: str = "loading"
     components: List[Dict[str, Any]] = field(default_factory=list)
@@ -88,17 +88,21 @@ class LadderSignal:
     @property
     def action(self) -> str:
         if self.direction == "up":
-            return "可观察做空回撤"
+            return "Short rally/做空回撤"
         if self.direction == "down":
-            return "可观察做多反弹"
-        return "可观察"
+            return "Long dip/做多反弹"
+        return "Watch/观察"
 
     def alert_text(self, include_time: bool = True) -> str:
-        move_word = "涨幅" if self.direction == "up" else "跌幅" if self.direction == "down" else "波动"
-        qty_text = f"，数量 {self.position_qty}股" if self.position_qty > 0 else ""
-        text = f"{self.action} {self.ticker}{qty_text}，{move_word} {abs(self.price_change_pct):.3f}%"
+        move_word = (
+            "up/涨幅" if self.direction == "up"
+            else "down/跌幅" if self.direction == "down"
+            else "move/波动"
+        )
+        qty_text = f", qty/数量 {self.position_qty}" if self.position_qty > 0 else ""
+        text = f"{self.action} {self.ticker}{qty_text}, {move_word} {abs(self.price_change_pct):.3f}%"
         if include_time:
-            text += f"，时间 {self.time_window}"
+            text += f", time/时间 {self.time_window}"
         return text
 
     def console_line(self) -> str:
@@ -109,6 +113,6 @@ class LadderSignal:
             f"{arrow} {self.action} {self.ticker:<6} "
             f"{self.price_change_pct:+.2f}%  {self.time_window} ({self.window_minutes}m)  "
             f"${self.start_price:g}->${self.end_price:g}  "
-            f"qty {self.position_qty}  | 个股 {bias_text}  "
+            f"qty {self.position_qty}  | stock/个股 {bias_text}  "
             f"| R² {self.r2:.2f} E {self.efficiency:.2f} M {self.monotonic_ratio:.2f}"
         )

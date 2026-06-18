@@ -1,0 +1,9 @@
+# LadderHunter runtime dependencies
+# The core scanner uses only the Python standard library; these cover the
+# data feeds and timezone handling.
+
+requests>=2.31.0
+
+# Windows ships no IANA time-zone database; zoneinfo needs this for
+# America/New_York used throughout the scanner.
+tzdata>=2024.1 ; platform_system == "Windows"
